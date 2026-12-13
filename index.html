@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="在本地观察文件夹的大小、类型和修改时间。">
+  <title>文件考古所</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a href="#main" class="brand"><span class="brand-icon">▦</span><span>文件考古所<small>FILE ARCHIVE OBSERVATORY</small></span></a><span class="topnote">NO. 02 / LOCAL TOOL</span></header>
+  <main id="main" class="shell">
+    <section class="intro">
+      <div><p class="eyebrow">A SMALL EXPLORATION OF YOUR FILES</p><h1>翻一翻，你的<br><span>数字抽屉。</span></h1><p class="lead">选一个文件夹，看看文件如何分布，哪些占用空间较大，以及哪些很久没有修改。</p></div>
+      <div class="stamp" aria-hidden="true"><span>FILE<br>NOTES</span><b>02</b><i>↓</i></div>
+    </section>
+    <section class="launch" aria-labelledby="choose-title">
+      <div><p class="eyebrow light">START HERE / 从这里开始</p><h2 id="choose-title">选择一个文件夹</h2><p>只统计浏览器提供的文件名、相对路径、大小和最后修改时间。文件不会上传、删除或改动。</p>
+        <div class="actions"><input id="folder" class="file-input" type="file" webkitdirectory directory multiple><label for="folder" class="choose">选择文件夹 <span aria-hidden="true">↗</span></label><button id="cancel" class="secondary" type="button" hidden>停止分析</button><button id="clear" class="secondary" type="button" hidden>清除结果</button></div>
+        <p id="progress" class="progress" role="status" aria-live="polite">尚未选择文件夹</p>
+      </div><div class="privacy"><span>01</span><strong>只在此设备上处理</strong><p>统计不需要账号或服务器。刷新页面后结果会消失。</p><span>02</span><strong>先选小范围试试</strong><p>选择大文件夹时，浏览器列出文件本身也可能需要时间和内存。</p></div>
+    </section>
+    <section id="result" class="results" hidden aria-labelledby="result-title">
+      <div class="section-heading"><div><p class="eyebrow">YOUR FILES / 一份本地观察</p><h2 id="result-title">抽屉里的概况</h2></div><p id="folder-name" class="folder-name"></p></div>
+      <div class="stats">
+        <article><span>文件数量</span><strong id="count">—</strong><small>浏览器实际提供</small></article>
+        <article><span>文件大小合计</span><strong id="total">—</strong><small>按文件大小累加</small></article>
+        <article><span>一年以上未修改</span><strong id="old">—</strong><small>按最后修改时间判断</small></article>
+        <article><span>最大单个文件</span><strong id="largest">—</strong><small>不代表磁盘实际占用</small></article>
+      </div>
+      <div class="panels"><section class="panel" aria-labelledby="types-title"><div class="panel-head"><div><p class="eyebrow">01 / DISTRIBUTION</p><h3 id="types-title">文件类型分布</h3></div><span>按数量</span></div><p class="muted">按最后一个扩展名分组，最多展示数量最多的 8 类。</p><ol id="types" class="bars"></ol><p id="type-note" class="muted"></p></section>
+        <section class="panel" aria-labelledby="age-title"><div class="panel-head"><div><p class="eyebrow">02 / LAST MODIFIED</p><h3 id="age-title">修改时间</h3></div><span>相对现在</span></div><p class="muted">最后修改时间不等于最后打开时间。</p><ul id="ages" class="age-list"></ul><p class="muted">时间来自浏览器提供的文件元数据；系统时间或文件复制可能影响结果。</p></section></div>
+      <section class="panel files" aria-labelledby="files-title"><div class="panel-head"><div><p class="eyebrow">03 / SPACE</p><h3 id="files-title">最大的文件</h3></div><span>最多展示 10 个</span></div><p class="muted">只展示所选目录内的相对路径；不会读取文件内容。</p><div class="table-wrap"><table><thead><tr><th scope="col">文件</th><th scope="col">大小</th><th scope="col">最后修改</th></tr></thead><tbody id="largest-files"></tbody></table></div></section>
+      <p class="caveat">本报告只包含浏览器实际返回的文件；空文件夹和可能未被浏览器提供的隐藏文件不会计入。统计的是文件大小之和，不包含文件夹元数据、压缩、去重或磁盘分配差异。不会计算文件内容或访问时间。</p>
+    </section>
+    <section class="note"><div><span>✳</span><p><strong>不做清理建议，只提供观察。</strong><br>任何看起来很大或很久没修改的文件，都不一定可以删除。</p></div><p>MADE BY OPENAI CODEX<br><span>由 Codex 制作 · 本地使用</span></p></section>
+  </main>
+  <footer>文件考古所 <span>一份只属于你的本地报告</span></footer>
+</body>
+</html>
